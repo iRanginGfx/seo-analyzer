@@ -1,1 +1,363 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEO Analyzer | RanginGfx</title><link rel="stylesheet" href="style.css"></head><body><header><a href="https://rangingfx.com">✦ RanginGfx / LABS</a></header><main><section class="hero"><span>RANGINGFX LABS · SEO TOOL</span><h1>Better visibility starts with clarity.</h1><p>Find common SEO issues with an easy-to-use analyzer. Private by design: the SEO checks happen in your browser; live URL scanning retrieves public HTML through a Cloudflare Worker.</p></section><section class="panel"><h2>Analyze your page</h2><p>Enter a public website URL for a live scan, or paste HTML for a local audit.</p><label for="pageUrl">Website URL <span>(scan live or use as report context)</span></label><input id="pageUrl" type="url" placeholder="https://example.com"><div class="scan-row"><button type="button" class="primary" id="scanUrl">Scan live website ↗</button><span id="scanStatus" role="status" aria-live="polite">Enter a public HTTPS URL above.</span></div><label for="htmlInput">HTML source</label><textarea id="htmlInput" rows="10" placeholder="Paste HTML here"></textarea><div class="actions"><button id="run">Analyze SEO</button><button id="demo">Load demo</button><button id="reset">Clear</button></div><p id="message" role="status"></p></section><section id="results" class="panel" hidden><h2>SEO health overview</h2><div class="stats"><div class="score-ring" id="scoreRing"><strong id="score">0</strong>/100</div><h3 id="rating">Review needed</h3><p>Passed: <b id="passed">0</b> · Needs attention: <b id="warnings">0</b></p></div><button id="download">Download report</button><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="fail">Needs attention</button><button class="filter" data-filter="pass">Passed</button></div><div id="checks"></div><p>The URL scan retrieves only initial HTML. It cannot verify live indexing, backlinks, Core Web Vitals, JavaScript-rendered content or actual search rankings. Some websites block automated requests.</p></section></main><footer>© RanginGfx · <a href="https://rangingfx.com/services">Services</a></footer><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free SEO Analyzer | RanginGfx</title>
+
+  <meta
+    name="description"
+    content="Analyze your website SEO with the free RanginGfx SEO Analyzer. Check titles, descriptions, headings, technical SEO signals and download an SEO audit report."
+  >
+
+  <meta name="theme-color" content="#080d1c">
+
+  <link rel="canonical" href="https://seo.rangingfx.com/">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="header">
+
+    <div class="container navbar">
+
+      <a
+        href="https://rangingfx.com"
+        class="logo"
+        aria-label="RanginGfx Homepage"
+      >
+        <span class="logo-icon">✦</span>
+        Rangin<span>Gfx</span>
+        <small>LABS</small>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+
+        <a href="#analyzer">SEO Analyzer</a>
+
+        <a href="#features">Features</a>
+
+        <a
+          href="https://rangingfx.com/services"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Services
+        </a>
+
+        <a
+          href="https://rangingfx.com"
+          class="nav-button"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit Website ↗
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+      <div class="container hero-content">
+
+        <div class="hero-badge">
+          <span class="status-dot"></span>
+          RANGINGFX LABS · FREE SEO TOOL
+        </div>
+
+        <h1>
+          Understand Your SEO.
+          <br>
+          <span>Improve Your Website.</span>
+        </h1>
+
+        <p class="hero-description">
+
+          Discover common SEO issues, analyze your website's
+          HTML, and receive actionable recommendations.
+
+          A simple, powerful SEO analysis tool developed by
+          RanginGfx.
+
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#analyzer" class="btn-primary">
+            Analyze Your Website
+            <span>↗</span>
+          </a>
+
+          <a href="#features" class="btn-outline">
+            Explore Features
+          </a>
+
+        </div>
+
+        <div class="hero-benefits">
+
+          <span>✓ Free to use</span>
+
+          <span>✓ No registration</span>
+
+          <span>✓ Actionable insights</span>
+
+          <span>✓ Downloadable reports</span>
+
+        </div>
+
+      </div>
+
+      <div class="hero-glow"></div>
+
+    </section>
+
+
+    <!-- SEO ANALYZER -->
+
+    <section id="analyzer" class="analyzer-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="section-label">
+            WEBSITE ANALYSIS
+          </span>
+
+          <h2>
+            Analyze Your Website SEO
+          </h2>
+
+          <p>
+            Enter a public HTTPS website URL or paste HTML
+            source code to check important on-page SEO signals.
+          </p>
+
+        </div>
+
+
+        <div class="analyzer-card">
+
+          <div class="card-header">
+
+            <div>
+
+              <h3>
+                Website SEO Scanner
+              </h3>
+
+              <p>
+                Start your SEO analysis below.
+              </p>
+
+            </div>
+
+            <div class="security-badge">
+              ● HTTPS Supported
+            </div>
+
+          </div>
+
+
+          <!-- WEBSITE URL -->
+
+          <div class="form-group">
+
+            <label for="pageUrl">
+              Website URL
+            </label>
+
+            <div class="url-input-wrapper">
+
+              <span class="input-icon">🌐</span>
+
+              <input
+                id="pageUrl"
+                type="url"
+                placeholder="https://example.com"
+                autocomplete="url"
+              >
+
+            </div>
+
+          </div>
+
+
+          <!-- LIVE SCANNER -->
+
+          <div class="scan-row">
+
+            <button
+              type="button"
+              id="scanUrl"
+              class="scan-button"
+            >
+              <span>⚡</span>
+              Scan Live Website
+              <span>↗</span>
+            </button>
+
+            <span
+              id="scanStatus"
+              class="scan-status"
+              role="status"
+              aria-live="polite"
+            >
+              Enter a public HTTPS URL to begin.
+            </span>
+
+          </div>
+
+
+          <!-- DIVIDER -->
+
+          <div class="divider">
+
+            <span>
+              OR ANALYZE HTML MANUALLY
+            </span>
+
+          </div>
+
+
+          <!-- HTML INPUT -->
+
+          <div class="form-group">
+
+            <label for="htmlInput">
+              HTML Source Code
+            </label>
+
+            <textarea
+              id="htmlInput"
+              rows="9"
+              spellcheck="false"
+              placeholder="Paste your website HTML source code here..."
+            ></textarea>
+
+          </div>
+
+
+          <!-- ACTION BUTTONS -->
+
+          <div class="actions">
+
+            <button
+              type="button"
+              id="run"
+              class="btn-primary"
+            >
+              Analyze SEO ↗
+            </button>
+
+            <button
+              type="button"
+              id="demo"
+              class="btn-secondary"
+            >
+              Load Demo
+            </button>
+
+            <button
+              type="button"
+              id="reset"
+              class="btn-secondary"
+            >
+              Clear
+            </button>
+
+          </div>
+
+
+          <p
+            id="message"
+            class="message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+
+          <div class="privacy-note">
+
+            🔒 HTML analysis runs locally in your browser.
+            Live URL scans retrieve public HTML through
+            the RanginGfx Cloudflare Worker.
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RESULTS SECTION -->
+
+    <section
+      id="results"
+      class="results-section"
+      hidden
+    >
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="section-label">
+            SEO AUDIT RESULTS
+          </span>
+
+          <h2>
+            Your SEO Health Report
+          </h2>
+
+          <p>
+            Review your website's on-page SEO checks
+            and recommended improvements.
+          </p>
+
+        </div>
+
+
+        <div class="results-card">
+
+          <div class="results-top">
+
+            <div class="score-ring" id="scoreRing">
+
+              <div class="score-inner">
+
+                <strong id="score">0</strong>
+
+                <span>/ 100</span>
+
+              </div>
+
+            </div>
+
+
+            <div class="score-description">
+
+              <h3 id="rating">
+                Review Needed
+              </h3>
+
+              <p>
+                
