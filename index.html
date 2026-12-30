@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,359 +6,855 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Free SEO Analyzer | RanginGfx</title>
+  <title>Free SEO Analyzer | RanginGfx Labs</title>
 
-  <meta
-    name="description"
-    content="Analyze your website SEO with the free RanginGfx SEO Analyzer. Check titles, descriptions, headings, technical SEO signals and download an SEO audit report."
-  >
+  <meta name="description"
+    content="Free SEO Analyzer by RanginGfx. Analyze website titles, meta descriptions, headings and technical SEO signals. Get actionable SEO recommendations.">
 
+  <meta name="keywords"
+    content="Free SEO Analyzer, Website SEO Audit, SEO Checker, RanginGfx, On Page SEO">
+
+  <meta name="author" content="RanginGfx">
   <meta name="theme-color" content="#080d1c">
 
   <link rel="canonical" href="https://seo.rangingfx.com/">
 
- <link rel="stylesheet" href="style.css?v=2">
+  <meta property="og:title" content="Free SEO Analyzer | RanginGfx Labs">
+  <meta property="og:description"
+    content="Understand your SEO. Improve your website. Analyze your website with the free RanginGfx SEO Analyzer.">
+  <meta property="og:url" content="https://seo.rangingfx.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RanginGfx">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=3">
+
+  <style>
+    :root {
+      --bg: #080d1c;
+      --surface: #101a2c;
+      --surface-light: #142238;
+      --green: #10b981;
+      --green-light: #34d399;
+      --blue: #60a5fa;
+      --white: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, .16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Inter, sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,13,28,.90);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo-icon {
+      color: var(--green-light);
+      margin-right: 9px;
+      font-size: 27px;
+    }
+
+    .logo > span:not(.logo-icon) { color: var(--green-light); }
+
+    .logo small {
+      color: var(--blue);
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-left: 9px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .nav-links a:hover { color: var(--green-light); }
+
+    .nav-button {
+      background: var(--green);
+      color: #04130e !important;
+      padding: 11px 19px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 110px 0 100px;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(16,185,129,.13), transparent 42%),
+        radial-gradient(ellipse at 85% 55%, rgba(59,130,246,.12), transparent 40%),
+        var(--bg);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+      border: 1px solid rgba(52,211,153,.3);
+      background: rgba(16,185,129,.08);
+      border-radius: 50px;
+      color: var(--green-light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-light);
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    .hero h1 {
+      margin: 28px 0 20px;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.09;
+      font-weight: 900;
+      letter-spacing: -4px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #34d399, #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      max-width: 690px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 35px;
+    }
+
+    .btn-primary, .btn-outline, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 9px;
+      padding: 14px 23px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #04130e;
+      border: 1px solid var(--green);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-light);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(16,185,129,.18);
+    }
+
+    .btn-outline, .btn-secondary {
+      background: rgba(255,255,255,.03);
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover, .btn-secondary:hover {
+      border-color: var(--green);
+      color: var(--green-light);
+    }
+
+    .hero-benefits {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 35px;
+      color: #a7b6ca;
+      font-size: 12px;
+    }
+
+    .hero-benefits span::first-letter { color: var(--green-light); }
+
+    .section-heading {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 42px;
+    }
+
+    .section-label {
+      color: var(--green-light);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 43px);
+      letter-spacing: -1.5px;
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .analyzer-section, .results-section {
+      padding: 90px 0;
+    }
+
+    .analyzer-card, .results-card {
+      max-width: 900px;
+      margin: auto;
+      background: linear-gradient(145deg, #111d30, #0d1728);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: 0 25px 80px rgba(0,0,0,.2);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .card-header h3 { margin: 0; font-size: 21px; }
+    .card-header p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+
+    .security-badge {
+      color: var(--green-light);
+      background: rgba(16,185,129,.09);
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .form-group { margin: 22px 0; }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .url-input-wrapper { position: relative; }
+
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      top: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #080f1d;
+      color: white;
+      font: inherit;
+      outline: none;
+    }
+
+    .url-input-wrapper input { padding-left: 45px; }
+
+    input:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(16,185,129,.09);
+    }
+
+    textarea { resize: vertical; }
+
+    .scan-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .scan-button {
+      border: 0;
+      background: linear-gradient(90deg,#059669,#10b981);
+      color: #03150e;
+      border-radius: 8px;
+      padding: 13px 20px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .scan-status, .message {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: #64748b;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin: 30px 0;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .privacy-note {
+      margin-top: 25px;
+      padding: 14px;
+      border-radius: 8px;
+      background: rgba(96,165,250,.06);
+      color: #9eb5d3;
+      font-size: 11px;
+    }
+
+    .message { margin-top: 15px; }
+
+    [hidden] { display: none !important; }
+
+    .results-section { background: #0a1120; }
+
+    .features-section { padding: 90px 0; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      padding: 27px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      transition: .25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(16,185,129,.5);
+    }
+
+    .feature-icon {
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .feature-card h3 { font-size: 16px; }
+    .feature-card p { color: var(--muted); font-size: 13px; }
+
+    .cta-section {
+      padding: 70px 20px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center, rgba(16,185,129,.13), transparent 70%),
+        #080d1c;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(28px,4vw,42px);
+      letter-spacing: -1.5px;
+    }
+
+    .cta-section p {
+      max-width: 600px;
+      margin: 15px auto 25px;
+      color: var(--muted);
+    }
+
+    .footer {
+      background: #060b16;
+      border-top: 1px solid var(--border);
+      padding: 55px 0 22px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+    }
+
+    .footer h4 { font-size: 13px; margin-bottom: 17px; }
+
+    .footer p, .footer a {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer a {
+      display: block;
+      margin: 10px 0;
+    }
+
+    .footer a:hover { color: var(--green-light); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      margin-top: 35px;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: #64748b;
+      font-size: 11px;
+    }
+
+    @media(max-width:800px) {
+      .nav-links { gap: 12px; font-size: 11px; }
+      .feature-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media(max-width:560px) {
+      .container { width: calc(100% - 30px); }
+      .navbar { min-height: auto; padding: 17px 0; align-items: flex-start; flex-direction: column; }
+      .nav-links { width: 100%; flex-wrap: wrap; gap: 13px; }
+      .nav-button { padding: 8px 12px; }
+      .hero { padding: 75px 0; }
+      .hero h1 { letter-spacing: -2px; }
+      .hero-description { font-size: 14px; }
+      .hero-benefits { gap: 12px; font-size: 10px; }
+      .analyzer-card, .results-card { padding: 20px; }
+      .card-header { align-items: flex-start; flex-direction: column; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .scan-row { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
+<header class="header">
+  <div class="container navbar">
 
-  <header class="header">
+    <a href="https://rangingfx.com/" class="logo" aria-label="RanginGfx Homepage">
+      <span class="logo-icon">✦</span>
+      Rangin<span>Gfx</span>
+      <small>LABS</small>
+    </a>
 
-    <div class="container navbar">
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#analyzer">SEO Analyzer</a>
+      <a href="#features">Features</a>
+      <a href="https://rangingfx.com/services" target="_blank" rel="noopener noreferrer">Services</a>
+      <a href="https://rangingfx.com/portfolio" target="_blank" rel="noopener noreferrer">Portfolio</a>
+      <a href="https://rangingfx.com/pricing" target="_blank" rel="noopener noreferrer">Pricing</a>
+      <a href="https://rangingfx.com/" class="nav-button" target="_blank" rel="noopener noreferrer">Main Website ↗</a>
+    </nav>
 
-      <a
-        href="https://rangingfx.com"
-        class="logo"
-        aria-label="RanginGfx Homepage"
-      >
-        <span class="logo-icon">✦</span>
-        Rangin<span>Gfx</span>
-        <small>LABS</small>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero-content">
+
+    <div class="hero-badge">
+      <span class="status-dot"></span>
+      RANGINGFX LABS · FREE SEO TOOL
+    </div>
+
+    <h1>
+      Make Your Website<br>
+      <span>Search Engine Ready.</span>
+    </h1>
+
+    <p class="hero-description">
+      Your website deserves more than just a beautiful design.
+      Discover SEO issues, analyze important HTML elements,
+      and identify opportunities to improve your website's
+      search visibility — all with one free tool.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#analyzer" class="btn-primary">
+        Analyze My Website ↗
+      </a>
+      <a href="https://rangingfx.com/services" target="_blank"
+         rel="noopener noreferrer" class="btn-outline">
+        Explore Our Services
+      </a>
+    </div>
+
+    <div class="hero-benefits">
+      <span>✓ Free to use</span>
+      <span>✓ No registration</span>
+      <span>✓ Actionable insights</span>
+      <span>✓ Downloadable reports</span>
+    </div>
+
+  </div>
+</section>
+
+<section id="analyzer" class="analyzer-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">WEBSITE ANALYSIS</span>
+      <h2>Analyze Your Website SEO</h2>
+      <p>
+        Enter a public HTTPS website URL or paste HTML source
+        code to check important on-page SEO signals.
+      </p>
+    </div>
+
+    <div class="analyzer-card">
+
+      <div class="card-header">
+        <div>
+          <h3>Website SEO Scanner</h3>
+          <p>Start your SEO analysis below.</p>
+        </div>
+        <div class="security-badge">● HTTPS Supported</div>
+      </div>
+
+      <div class="form-group">
+        <label for="pageUrl">Website URL</label>
+        <div class="url-input-wrapper">
+          <span class="input-icon">🌐</span>
+          <input id="pageUrl" type="url"
+            placeholder="https://example.com" autocomplete="url">
+        </div>
+      </div>
+
+      <div class="scan-row">
+        <button type="button" id="scanUrl" class="scan-button">
+          ⚡ Scan Live Website ↗
+        </button>
+        <span id="scanStatus" class="scan-status"
+          role="status" aria-live="polite">
+          Enter a public HTTPS URL to begin.
+        </span>
+      </div>
+
+      <div class="divider">
+        <span>OR ANALYZE HTML MANUALLY</span>
+      </div>
+
+      <div class="form-group">
+        <label for="htmlInput">HTML Source Code</label>
+        <textarea id="htmlInput" rows="9"
+          spellcheck="false"
+          placeholder="Paste your website HTML source code here..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="run" class="btn-primary">
+          Analyze SEO ↗
+        </button>
+        <button type="button" id="demo" class="btn-secondary">
+          Load Demo
+        </button>
+        <button type="button" id="reset" class="btn-secondary">
+          Clear
+        </button>
+      </div>
+
+      <p id="message" class="message"
+        role="status" aria-live="polite"></p>
+
+      <div class="privacy-note">
+        🔒 HTML analysis runs locally in your browser.
+        Live URL scans retrieve public HTML through
+        the RanginGfx Cloudflare Worker.
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="results" class="results-section" hidden>
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">SEO AUDIT RESULTS</span>
+      <h2>Your SEO Health Report</h2>
+      <p>
+        Review your website's on-page SEO checks
+        and recommended improvements.
+      </p>
+    </div>
+
+    <div class="results-card">
+
+      <div class="results-top">
+
+        <div class="score-ring" id="scoreRing">
+          <div class="score-inner">
+            <strong id="score">0</strong>
+            <span>/ 100</span>
+          </div>
+        </div>
+
+        <div class="score-description">
+          <h3 id="rating">Review Needed</h3>
+          <p>
+            Review your SEO signals and recommendations
+            to identify opportunities for improvement.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Keep the rest of your existing results markup here.
+           Preserve your existing IDs and report functionality. -->
+
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">BUILT FOR BETTER WEBSITES</span>
+      <h2>Everything Starts With Better SEO</h2>
+      <p>
+        Understand essential website optimization signals
+        and discover what needs attention.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="feature-card">
+        <div class="feature-icon">🔎</div>
+        <h3>Meta Tag Analysis</h3>
+        <p>Review your page title, meta description and essential metadata.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">📑</div>
+        <h3>Heading Structure</h3>
+        <p>Inspect heading hierarchy and identify missing or poorly structured headings.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">⚙️</div>
+        <h3>Technical SEO</h3>
+        <p>Check available technical SEO signals and improve your website foundation.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Mobile Readiness</h3>
+        <p>Review viewport metadata and other mobile-related HTML signals.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">💡</div>
+        <h3>Actionable Insights</h3>
+        <p>Understand common SEO issues and prioritize improvements.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>SEO Audit Reports</h3>
+        <p>Review your analysis and download your SEO audit report.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+
+    <span class="section-label">YOUR DIGITAL PARTNER</span>
+
+    <h2>Ready to Build a Better Website?</h2>
+
+    <p>
+      From professional WordPress websites and WooCommerce
+      stores to SEO and digital growth, RanginGfx helps
+      businesses build a stronger online presence.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="https://rangingfx.com/services"
+         target="_blank" rel="noopener noreferrer"
+         class="btn-primary">
+        Explore Our Services ↗
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation">
+      <a href="https://rangingfx.com/"
+         target="_blank" rel="noopener noreferrer"
+         class="btn-outline">
+        Visit RanginGfx
+      </a>
+    </div>
 
-        <a href="#analyzer">SEO Analyzer</a>
+  </div>
+</section>
 
-        <a href="#features">Features</a>
+</main>
 
-        <a
-          href="https://rangingfx.com/services"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Services
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <a href="https://rangingfx.com/" class="logo">
+          <span class="logo-icon">✦</span>
+          Rangin<span>Gfx</span>
         </a>
 
-        <a
-          href="https://rangingfx.com"
-          class="nav-button"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Visit Website ↗
-        </a>
+        <p>
+          Your Digital Partner.<br>
+          Creative digital solutions, professional websites
+          and online growth.
+        </p>
 
-      </nav>
+        <a href="mailto:info@rangingfx.com">
+          info@rangingfx.com
+        </a>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="https://rangingfx.com/">Home</a>
+        <a href="https://rangingfx.com/services">Our Services</a>
+        <a href="https://rangingfx.com/portfolio">Portfolio</a>
+        <a href="https://rangingfx.com/pricing">Pricing</a>
+      </div>
+
+      <div>
+        <h4>Our Solutions</h4>
+        <a href="https://rangingfx.com/services">WordPress Websites</a>
+        <a href="https://rangingfx.com/services">WooCommerce Stores</a>
+        <a href="https://rangingfx.com/services">SEO Services</a>
+        <a href="https://rangingfx.com/services">Digital Marketing</a>
+      </div>
+
+      <div>
+        <h4>Connect</h4>
+        <a href="https://www.instagram.com/iRanginGfx/"
+           target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://www.facebook.com/RanginGfx"
+           target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+        <a href="https://www.linkedin.com/company/rangingfx/"
+           target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://www.tiktok.com/@RanginGfx"
+           target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+      </div>
 
     </div>
 
-  </header>
-
-
-  <main>
-
-    <!-- HERO SECTION -->
-
-    <section class="hero">
-
-      <div class="container hero-content">
-
-        <div class="hero-badge">
-          <span class="status-dot"></span>
-          RANGINGFX LABS · FREE SEO TOOL
-        </div>
-
-        <h1>
-          Understand Your SEO.
-          <br>
-          <span>Improve Your Website.</span>
-        </h1>
-
-        <p class="hero-description">
-
-          Discover common SEO issues, analyze your website's
-          HTML, and receive actionable recommendations.
-
-          A simple, powerful SEO analysis tool developed by
-          RanginGfx.
-
-        </p>
-
-        <div class="hero-buttons">
-
-          <a href="#analyzer" class="btn-primary">
-            Analyze Your Website
-            <span>↗</span>
-          </a>
-
-          <a href="#features" class="btn-outline">
-            Explore Features
-          </a>
-
-        </div>
-
-        <div class="hero-benefits">
-
-          <span>✓ Free to use</span>
-
-          <span>✓ No registration</span>
-
-          <span>✓ Actionable insights</span>
-
-          <span>✓ Downloadable reports</span>
-
-        </div>
-
-      </div>
-
-      <div class="hero-glow"></div>
-
-    </section>
-
-
-    <!-- SEO ANALYZER -->
-
-    <section id="analyzer" class="analyzer-section">
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span class="section-label">
-            WEBSITE ANALYSIS
-          </span>
-
-          <h2>
-            Analyze Your Website SEO
-          </h2>
-
-          <p>
-            Enter a public HTTPS website URL or paste HTML
-            source code to check important on-page SEO signals.
-          </p>
-
-        </div>
-
-
-        <div class="analyzer-card">
-
-          <div class="card-header">
-
-            <div>
-
-              <h3>
-                Website SEO Scanner
-              </h3>
-
-              <p>
-                Start your SEO analysis below.
-              </p>
-
-            </div>
-
-            <div class="security-badge">
-              ● HTTPS Supported
-            </div>
-
-          </div>
-
-
-          <!-- WEBSITE URL -->
-
-          <div class="form-group">
-
-            <label for="pageUrl">
-              Website URL
-            </label>
-
-            <div class="url-input-wrapper">
-
-              <span class="input-icon">🌐</span>
-
-              <input
-                id="pageUrl"
-                type="url"
-                placeholder="https://example.com"
-                autocomplete="url"
-              >
-
-            </div>
-
-          </div>
-
-
-          <!-- LIVE SCANNER -->
-
-          <div class="scan-row">
-
-            <button
-              type="button"
-              id="scanUrl"
-              class="scan-button"
-            >
-              <span>⚡</span>
-              Scan Live Website
-              <span>↗</span>
-            </button>
-
-            <span
-              id="scanStatus"
-              class="scan-status"
-              role="status"
-              aria-live="polite"
-            >
-              Enter a public HTTPS URL to begin.
-            </span>
-
-          </div>
-
-
-          <!-- DIVIDER -->
-
-          <div class="divider">
-
-            <span>
-              OR ANALYZE HTML MANUALLY
-            </span>
-
-          </div>
-
-
-          <!-- HTML INPUT -->
-
-          <div class="form-group">
-
-            <label for="htmlInput">
-              HTML Source Code
-            </label>
-
-            <textarea
-              id="htmlInput"
-              rows="9"
-              spellcheck="false"
-              placeholder="Paste your website HTML source code here..."
-            ></textarea>
-
-          </div>
-
-
-          <!-- ACTION BUTTONS -->
-
-          <div class="actions">
-
-            <button
-              type="button"
-              id="run"
-              class="btn-primary"
-            >
-              Analyze SEO ↗
-            </button>
-
-            <button
-              type="button"
-              id="demo"
-              class="btn-secondary"
-            >
-              Load Demo
-            </button>
-
-            <button
-              type="button"
-              id="reset"
-              class="btn-secondary"
-            >
-              Clear
-            </button>
-
-          </div>
-
-
-          <p
-            id="message"
-            class="message"
-            role="status"
-            aria-live="polite"
-          ></p>
-
-
-          <div class="privacy-note">
-
-            🔒 HTML analysis runs locally in your browser.
-            Live URL scans retrieve public HTML through
-            the RanginGfx Cloudflare Worker.
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- RESULTS SECTION -->
-
-    <section
-      id="results"
-      class="results-section"
-      hidden
-    >
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span class="section-label">
-            SEO AUDIT RESULTS
-          </span>
-
-          <h2>
-            Your SEO Health Report
-          </h2>
-
-          <p>
-            Review your website's on-page SEO checks
-            and recommended improvements.
-          </p>
-
-        </div>
-
-
-        <div class="results-card">
-
-          <div class="results-top">
-
-            <div class="score-ring" id="scoreRing">
-
-              <div class="score-inner">
-
-                <strong id="score">0</strong>
-
-                <span>/ 100</span>
-
-              </div>
-
-            </div>
-
-
-            <div class="score-description">
-
-              <h3 id="rating">
-                Review Needed
-              </h3>
-
-              <p>
-                
+    <div class="footer-bottom">
+      <span>© <span id="currentYear">2026</span> RanginGfx. All rights reserved.</span>
+      <span>Designed & Developed by
+        <a href="https://rangingfx.com/">RanginGfx.com</a>
+      </span>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+</script>
+
+<!-- Keep your existing SEO analyzer JavaScript below this line.
+     Do not replace the scanner logic with this HTML. -->
+
+</body>
+</html>
